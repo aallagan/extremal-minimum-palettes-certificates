@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use these certificates, please cite the article and this supplement."
+title: "Computational supplement to: Extremal List Assignments on Minimum Palettes"
+version: 1.0.0
+license: MIT
+type: dataset
+authors:
+  - family-names: Allagan
+    given-names: Julian
+    affiliation: "University of Maryland Eastern Shore"
+  - family-names: Voloshin
+    given-names: Vitaly
+    affiliation: "Troy University"
+  - family-names: Morgan
+    given-names: Gabrielle
+    affiliation: "Elizabeth City State University"
+  - family-names: Bobga
+    given-names: Benkam
+    name-suffix: Jr.
+    affiliation: "University of North Georgia"
+  - family-names: Gao
+    given-names: Shanzhen
+    affiliation: "Virginia State University"
+keywords:
+  - list coloring
+  - complete multipartite graphs
+  - panchromatic coloring
+  - rainbow matching
+  - SAT
+  - DRUP proof
