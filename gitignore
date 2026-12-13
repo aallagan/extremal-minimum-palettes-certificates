@@ -1,0 +1,6 @@
+regen/
+external-logs/
+checker/drup_check
+__pycache__/
+instances/*.cnf
+proofs/*.drup

@@ -1,0 +1,58 @@
+name: External certificate replay
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Bundled checker and DRAT-trim replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check repository manifest
+        run: sha256sum -c SHA256SUMS
+
+      - name: Unpack formulas and proofs
+        run: make unpack
+
+      - name: Build and test the bundled checker
+        run: make checker test
+
+      - name: Replay with the bundled checker
+        run: |
+          mkdir -p external-logs
+          make verify 2>&1 | tee external-logs/bundled_drup_check.log
+          test "$(grep -c '^s VERIFIED' external-logs/bundled_drup_check.log)" -eq 3
+
+      - name: Replay with upstream DRAT-trim
+        env:
+          DRAT_TRIM_COMMIT: ${{ vars.DRAT_TRIM_COMMIT }}
+        run: bash scripts/verify_external.sh
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: external-replay-logs
+          path: external-logs/
+
+  regenerate:
+    name: Regenerate formulas and controls (python-sat)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned dependencies
+        run: pip install -r requirements.txt
+      - name: Regenerate, re-solve and re-verify
+        run: make regenerate
+      - name: Control runs
+        run: make controls

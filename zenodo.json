@@ -1,0 +1,15 @@
+{
+  "title": "Computational supplement to: Extremal List Assignments on Minimum Palettes",
+  "upload_type": "dataset",
+  "description": "Encodings, DRUP unsatisfiability certificates, a separately implemented proof checker with tests, satisfiable control witnesses, logs and reproduction scripts supporting Appendix A of the article 'Extremal List Assignments on Minimum Palettes', which establishes N_4(7;9) = p(7,4;9) = 22 and N_5(9;11) = p(9,5;11) = 30.",
+  "creators": [
+    {"name": "Allagan, Julian", "affiliation": "University of Maryland Eastern Shore"},
+    {"name": "Voloshin, Vitaly", "affiliation": "Troy University"},
+    {"name": "Morgan, Gabrielle", "affiliation": "Elizabeth City State University"},
+    {"name": "Bobga Jr., Benkam", "affiliation": "University of North Georgia"},
+    {"name": "Gao, Shanzhen", "affiliation": "Virginia State University"}
+  ],
+  "license": "MIT",
+  "keywords": ["list coloring", "complete multipartite graphs", "panchromatic coloring", "rainbow matching", "SAT", "DRUP proof"],
+  "version": "1.0.0"
+}
