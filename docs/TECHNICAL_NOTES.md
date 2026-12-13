@@ -1,7 +1,7 @@
 # Technical notes on the computational verification
 
 These notes complement Appendix A of "Extremal List Assignments on Minimum
-Palettes" (Allagan, Voloshin, Morgan, Bobga Jr., Gao). Theorem and lemma numbers
+Palettes" (Allagan, Voloshin, Pereyra, Bobga Jr., Gao). Theorem and lemma numbers
 refer to the article.
 
 ## 1. Setting

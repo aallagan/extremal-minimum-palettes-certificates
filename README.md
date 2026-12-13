@@ -1,6 +1,6 @@
 # Computational supplement to "Extremal List Assignments on Minimum Palettes"
 
-Julian Allagan, Vitaly Voloshin, Gabrielle Morgan, Benkam Bobga Jr. and Shanzhen Gao.
+Julian Allagan, Vitaly Voloshin, Kevin Pereyra, Benkam Bobga Jr. and Shanzhen Gao.
 
 This repository contains the encodings, unsatisfiability certificates, checker,
 tests and logs supporting Appendix A of the article, which establishes
@@ -78,7 +78,7 @@ The workflow `.github/workflows/verify-certificates.yml` (Actions tab →
 "External certificate replay" → "Run workflow") checks the manifests, runs the
 checker tests, replays all three proofs with the bundled checker and with the
 upstream DRAT-trim, and uploads the logs as the artifact `external-replay-logs`.
-A second job regenerates the formulas with the pinned PySAT and reruns the controls.
+The workflow is launched manually to avoid runs during partial uploads. A second required job regenerates the formulas with the pinned PySAT and reruns the controls.
 After the first successful run, the DRAT-trim commit recorded in
 `environment.txt` can be pinned by setting the repository variable
 `DRAT_TRIM_COMMIT` (Settings → Secrets and variables → Actions → Variables).

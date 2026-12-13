@@ -11,6 +11,7 @@ set -euo pipefail
 
 OUT="${OUT:-external-logs}"
 WORK="$(mktemp -d)"
+trap 'rm -rf "$WORK"' EXIT
 CASES="r4k7 red_r4k7 red_r5k9"
 mkdir -p "$OUT"
 

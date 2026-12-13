@@ -2,8 +2,6 @@ name: External certificate replay
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
 
 jobs:
   verify:
@@ -44,7 +42,6 @@ jobs:
     name: Regenerate formulas and controls (python-sat)
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
