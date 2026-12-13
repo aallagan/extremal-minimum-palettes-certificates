@@ -1,0 +1,4 @@
+drat-trim commit: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985
+compiler: gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+system: Linux 7.0.0-1020-azure x86_64
+date (UTC): 2026-12-13T18:22:15Z

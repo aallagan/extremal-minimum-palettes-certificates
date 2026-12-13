@@ -1,0 +1,19 @@
+sha256sum -c SHA256SUMS.unpacked
+instances/r4k7.cnf: OK
+instances/red_r4k7.cnf: OK
+instances/red_r5k9.cnf: OK
+proofs/r4k7.drup: OK
+proofs/red_r4k7.drup: OK
+proofs/red_r5k9.drup: OK
+== r4k7
+c formula: 36520 clauses, 1440 variables; lemmas checked 171108; deletions ignored 181969
+c empty clause (or top-level conflict) reached
+s VERIFIED
+== red_r4k7
+c formula: 34047 clauses, 2034 variables; lemmas checked 426; deletions ignored 26
+c empty clause (or top-level conflict) reached
+s VERIFIED
+== red_r5k9
+c formula: 2089610 clauses, 5557 variables; lemmas checked 172637; deletions ignored 1289054
+c empty clause (or top-level conflict) reached
+s VERIFIED

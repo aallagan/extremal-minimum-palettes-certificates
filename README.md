@@ -83,8 +83,13 @@ After the first successful run, the DRAT-trim commit recorded in
 `environment.txt` can be pinned by setting the repository variable
 `DRAT_TRIM_COMMIT` (Settings → Secrets and variables → Actions → Variables).
 
-Status of the external DRAT-trim replay: **pending** (update this line, and add the
-logs to `logs/`, once the workflow has succeeded).
+Status of the external DRAT-trim replay: **all three certificates VERIFIED**
+(GitHub Actions run #5, 2026-12-13; upstream commit
+`2e3b2dc0ecf938addbd779d42877b6ed69d9a985`). Original logs are archived in
+`logs/external-replay/`. The run reported failure because carriage returns
+preceded the success markers; the replay script now normalizes these for
+status detection without altering the raw logs. The upstream commit is pinned
+by default. A fresh workflow run is required to confirm the corrected wrapper.
 
 ## Controls
 

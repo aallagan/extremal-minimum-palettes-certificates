@@ -20,7 +20,8 @@ for c in $CASES; do
 done
 
 git clone --quiet https://github.com/marijnheule/drat-trim.git "$WORK/drat-trim"
-if [ -n "${DRAT_TRIM_COMMIT:-}" ]; then
+DRAT_TRIM_COMMIT="${DRAT_TRIM_COMMIT:-2e3b2dc0ecf938addbd779d42877b6ed69d9a985}"
+if [ -n "$DRAT_TRIM_COMMIT" ]; then
   git -C "$WORK/drat-trim" checkout --quiet "$DRAT_TRIM_COMMIT"
 fi
 COMMIT="$(git -C "$WORK/drat-trim" rev-parse HEAD)"
@@ -39,7 +40,7 @@ for c in $CASES; do
   echo "== drat-trim on $c"
   # drat-trim's exit code is not used; success is decided by its "s VERIFIED" line.
   "$WORK/drat-trim/drat-trim" "instances/$c.cnf" "proofs/$c.drup" -t 100000 > "$OUT/$c.drat-trim.log" 2>&1 || true
-  if grep -q "^s VERIFIED" "$OUT/$c.drat-trim.log"; then
+  if tr '\r' '\n' < "$OUT/$c.drat-trim.log" | grep -x "s VERIFIED" > /dev/null; then
     echo "   s VERIFIED"
   else
     echo "   NOT VERIFIED (see $OUT/$c.drat-trim.log)"; status=1
